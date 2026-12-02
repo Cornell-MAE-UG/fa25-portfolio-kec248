@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tea Kettle Control | Interactive Model</title>
+<style>
+:root{--ink:#17293c;--muted:#607185;--pink:#dc5689;--teal:#0d9698;--gold:#cc8b46;--line:#dce6e9;--bg:#f6f8f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.shell{max-width:1230px;margin:auto;padding:24px 15px 34px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800;color:var(--teal)}
+h1{margin:6px 0 5px;font-size:clamp(25px,4vw,37px);letter-spacing:-.04em}h2{font-size:18px;margin:0 0 14px}p{margin:6px 0 16px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.tag{padding:7px 12px;border-radius:25px;background:#d9eeeb;color:#116c71;font-size:12px;font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 25px #17304e08}.layout{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:16px;align-items:start}
+.controls{padding:19px}.controls h2{font-size:16px}.group{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}.group:first-of-type{border:0;padding-top:0;margin-top:0}.group small{display:block;color:var(--muted);margin-top:-9px;margin-bottom:11px}.accent-pink{color:var(--pink)}.accent-teal{color:var(--teal)}
+.field{margin:12px 0}.field-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}.field label{font-size:13px;font-weight:650}.field output{font-variant-numeric:tabular-nums;font-size:13px;font-weight:750;color:var(--ink);white-space:nowrap}
+.field input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}.field input[type=number]{width:88px;border:1px solid var(--line);border-radius:7px;padding:3px 6px;font:inherit;font-size:13px}
+.reset{margin-top:12px;background:#1b3c51;color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}.reset:hover{background:#285b73}
+.results{padding:18px}.results .subtitle{font-size:13px;margin-top:-8px;margin-bottom:17px}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.chart-card{min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px 8px 6px}.chart-card strong{display:block;margin-left:10px;font-size:14px}.chart-card em{font-size:11px;font-style:normal;color:var(--muted);margin-left:10px}.chart-card canvas{display:block;width:100%;height:270px;margin-top:5px}
+.legend{display:flex;gap:15px;align-items:center;margin:12px 5px 0;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend b{width:12px;height:3px;display:inline-block;vertical-align:middle;margin-right:5px}
+.score{margin-top:18px;overflow-x:auto}.score table{width:100%;border-collapse:collapse;font-size:13px}.score th,.score td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;font-variant-numeric:tabular-nums}.score th:first-child,.score td:first-child{text-align:left}.score th{color:var(--muted);font-size:12px}
+.note{background:#eef6f7;border-left:3px solid var(--teal);padding:12px 15px;color:#345a63;font-size:12px;border-radius:4px;margin-top:16px}.formula{font:14px/1.8 Georgia,serif;color:var(--ink);background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:11px 15px;margin:13px 0}.status{font-size:13px;font-weight:700;color:var(--ink)}
+.footer{color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:540px){.charts{grid-template-columns:1fr}.chart-card canvas{height:230px}}
+</style></head><body>
+<div class="shell">
+ <header class="top"><div><div class="eyebrow">MAE 3260 · System Dynamics</div><h1>Tea kettle temperature control</h1><p>Comparing an ON/OFF thermostat and a PID controller. Adjust the parameters to rerun both models.</p></div><div class="tag">Interactive simulation</div></header>
+ <div class="layout">
+ <section class="panel controls" aria-label="Simulation parameters"><h2>Model inputs</h2>
+ <div class="group"><h2>01 / General kettle settings</h2><small>Same kettle conditions for both controllers</small>
+ <div id="general"></div></div>
+ <div class="group"><h2 class="accent-pink">02 / ON/OFF controller</h2><small>Heater switches at the upper and lower thresholds</small><div id="onoff"></div></div>
+ <div class="group"><h2 class="accent-teal">03 / PID controller</h2><small>Control law used in our group report</small><div id="pid"></div></div>
+ <button id="reset" class="reset" type="button">Reset parameters</button>
+ </section>
+ <section class="panel results"><h2>Temperature response</h2><p class="subtitle">Graphs recalculate when you change a slider or number. Dashed line = target temperature.</p>
+ <div class="charts">
+ <div class="chart-card"><strong class="accent-pink">ON/OFF thermostat</strong><em>Full power or zero</em><canvas id="chartA" role="img" aria-label="Temperature versus time for ON OFF controller"></canvas></div>
+ <div class="chart-card"><strong class="accent-teal">PID controller</strong><em>Proportional, integral, derivative</em><canvas id="chartB" role="img" aria-label="Temperature versus time for PID controller"></canvas></div>
+ </div>
+ <div class="legend"><span><b style="background:var(--pink)"></b>ON/OFF</span><span><b style="background:var(--teal)"></b>PID</span><span>--- target</span><span>shaded area: ±2% of requested temperature change</span></div>
+ <div class="score"><h2>Performance comparison</h2><table><thead><tr><th>Metric</th><th>ON/OFF</th><th>PID</th></tr></thead><tbody id="metrics"></tbody></table></div>
+ <p id="verdict" class="status" aria-live="polite"></p>
+ <div class="note">This is a numerical model, not measured kettle data. A kettle cannot actively cool the water: the electrical heater is limited to 0–P<sub>max</sub>. A controller can therefore overshoot and take time to cool naturally.</div>
+ </section></div>
+ <section class="panel" style="margin-top:16px;padding:18px 22px"><h2>Model and assumptions</h2><p>The water is modeled as a single, well-mixed thermal mass. Conduction, convection, and radiation losses are combined into the effective coefficient UA. Evaporation and boiling are not modeled, so setpoints should remain below boiling.</p>
+ <div class="formula">m c<sub>p</sub> dT/dt = ηP − UA(T − T<sub>∞</sub>)<br>e = T<sub>target</sub> − T</div>
+ <p>ON/OFF control uses a hysteresis band around the target temperature. For the PID case, the simulation follows the <strong>specific control law stated in our group report</strong>:</p>
+ <div class="formula">P<sub>command</sub> = −K<sub>p</sub>T + K<sub>i</sub> ∫ e dt − K<sub>d</sub>(dT/dt)<sub>filtered</sub><br>P = min(P<sub>max</sub>, max(0, P<sub>command</sub>))</div>
+ <p>That equation differs from the more common proportional-on-error PID, P = K<sub>p</sub>e + K<sub>i</sub>∫e dt − K<sub>d</sub>dT/dt. With the report's control law, the PID heater can begin at zero power while the integral term accumulates. A simple filtered derivative and conditional anti-windup are used in the simulation. The report's ideal state-space equations do not include these physical limitations.</p>
+ <p class="footer">Numerical method: forward Euler with a 0.2 s time step; plots display 20 minutes. The 2% settling criterion is relative to the requested temperature change and must remain satisfied through the end of the simulation. Long-term settling cannot be established if the curve has not settled by 20 minutes.</p>
+ </section>
+</div>
+<script>
+'use strict';
+const defs=[
+ {id:'target',group:'general',label:'Target temperature',unit:'°C',min:40,max:95,step:1,value:80},
+ {id:'initial',group:'general',label:'Initial water temperature',unit:'°C',min:5,max:45,step:1,value:22},
+ {id:'ambient',group:'general',label:'Room temperature',unit:'°C',min:5,max:40,step:1,value:22},
+ {id:'mass',group:'general',label:'Water mass',unit:'kg',min:.25,max:1.5,step:.05,value:.5},
+ {id:'pmax',group:'general',label:'Heater power',unit:'W',min:300,max:2000,step:50,value:1000},
+ {id:'eta',group:'general',label:'Heating efficiency',unit:'%',min:50,max:100,step:1,value:100},
+ {id:'ua',group:'general',label:'Heat loss (UA)',unit:'W/K',min:1,max:25,step:.5,value:8},
+ {id:'hyst',group:'onoff',label:'Hysteresis band',unit:'°C',min:.5,max:10,step:.5,value:2},
+ {id:'kp',group:'pid',label:'Proportional gain Kp',unit:'W/K',min:0,max:150,step:1,value:45},
+ {id:'ki',group:'pid',label:'Integral gain Ki',unit:'W/(K·s)',min:0,max:3,step:.05,value:.75},
+ {id:'kd',group:'pid',label:'Derivative gain Kd',unit:'W·s/K',min:0,max:150,step:5,value:20},
+ {id:'tf',group:'pid',label:'Derivative filter Tf',unit:'s',min:.2,max:20,step:.2,value:4}
+];
+const v=Object.fromEntries(defs.map(d=>[d.id,d.value]));
+function format(n){return Number(n).toLocaleString(undefined,{maximumFractionDigits:2})}
+for(const d of defs){
+ const div=document.createElement('div');div.className='field';
+ div.innerHTML='<div class="field-head"><label for="'+d.id+'-range">'+d.label+'</label><output id="'+d.id+'-out"></output></div><input type="range" id="'+d.id+'-range" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'"><input type="number" id="'+d.id+'-number" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'" aria-label="'+d.label+' number" style="margin-top:5px">';
+ document.getElementById(d.group).appendChild(div);
+ const range=div.querySelector('[type=range]'), num=div.querySelector('[type=number]'), out=div.querySelector('output');
+ const sync=(val,shouldRender=true)=>{const x=Math.max(d.min,Math.min(d.max,Number(val)));if(!Number.isFinite(x))return;v[d.id]=x;range.value=x;num.value=x;out.textContent=format(x)+' '+d.unit;if(shouldRender)render()};
+ range.addEventListener('input',e=>sync(e.target.value));num.addEventListener('change',e=>sync(e.target.value));
+ d.sync=sync;sync(d.value,false);
+}
+document.getElementById('reset').addEventListener('click',()=>{defs.forEach(d=>d.sync(d.value,false));render()});
+function simulate(controller){
+ const dt=.2,end=1200,n=Math.round(end/dt),cp=4186,cap=v.mass*cp,eta=v.eta/100;
+ let T=v.initial,prev=T,integral=0,derivative=0,on=true,energy=0;
+ const time=[0],temps=[T];
+ for(let i=1;i<=n;i++){
+  const e=v.target-T;
+  let power=0;
+  if(controller==='onoff'){
+    if(T<=v.target-v.hyst/2)on=true;
+    else if(T>=v.target+v.hyst/2)on=false;
+    power=on?v.pmax:0;
+  }else{
+    const raw=(T-prev)/dt;
+    derivative+=(dt/(v.tf+dt))*(raw-derivative);
+    let cmd=-v.kp*T+v.ki*integral-v.kd*derivative;
+    // if the heater is maxed out, only integrate if it helps leave saturation
+    if((cmd>=0&&cmd<=v.pmax)||(cmd<0&&e>0)||(cmd>v.pmax&&e<0)){
+      integral+=e*dt;
+    }
+    cmd=-v.kp*T+v.ki*integral-v.kd*derivative;
+    power=Math.max(0,Math.min(v.pmax,cmd));
+  }
+  const next=T+dt*(eta*power-v.ua*(T-v.ambient))/cap;
+  energy+=power*dt/3600000;
+  prev=T;T=next;
+  time.push(i*dt/60);temps.push(T);
+ }
+ return {time,temps,energy};
+}
+function metrics(data){
+ const a=data.temps,ts=data.time,T0=v.initial,goal=v.target,change=goal-T0,band=Math.max(.02*Math.abs(change),.01);
+ const high=Math.max(...a),low=Math.min(...a);
+ const overshoot=Math.max(0,high-goal);
+ const threshold=goal-(.1*change),upper=goal-(.9*change);
+ const crossing=x=>{for(let i=1;i<a.length;i++){if(change>0&&a[i]>=x||change<0&&a[i]<=x)return tsAt(i,x)}return null};
+ function tsAt(i,x){let f=(x-a[i-1])/(a[i]-a[i-1]||1);return data.time[i-1]+f*(data.time[i]-data.time[i-1]);}
+ const t10=crossing(threshold),t90=crossing(upper),rise=t10!==null&&t90!==null?t90-t10:null;
+ let settle=null,ok=true;
+ for(let i=a.length-1;i>=0;i--){if(Math.abs(a[i]-goal)>band){ok=false;break;}}
+ if(ok){let i=a.length-1;while(i>0&&Math.abs(a[i-1]-goal)<=band)i--;settle=data.time[i];}
+ return {overshoot,pct:Math.abs(change)>0?100*overshoot/Math.abs(change):null,rise,settle,error:goal-a[a.length-1],energy:data.energy};
+}
+function plot(id,data,color){
+ const canvas=document.getElementById(id),r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);
+ const c=canvas.getContext('2d');c.scale(dpr,dpr);const w=r.width,h=r.height,L=45,R=12,U=18,B=34,pw=w-L-R,ph=h-U-B;
+ const ys=[v.target,v.initial,v.ambient,...data.temps.filter((_,i)=>i%25===0)];
+ let ymin=Math.min(...ys)-4,ymax=Math.max(...ys)+4;if(ymax-ymin<20){const mid=(ymin+ymax)/2;ymin=mid-10;ymax=mid+10}
+ const x=t=>L+pw*t/20,y=t=>U+ph*(ymax-t)/(ymax-ymin);
+ c.fillStyle='#fff';c.fillRect(0,0,w,h);
+ const band=.02*Math.abs(v.target-v.initial);
+ c.fillStyle='rgba(13,150,152,.08)';c.fillRect(L,y(v.target+band),pw,y(v.target-band)-y(v.target+band));
+ c.font='11px system-ui';c.textAlign='right';c.textBaseline='middle';
+ for(let i=0;i<=4;i++){const z=ymin+(ymax-ymin)*i/4,yy=y(z);c.strokeStyle='#e7eaef';c.lineWidth=1;c.beginPath();c.moveTo(L,yy);c.lineTo(w-R,yy);c.stroke();c.fillStyle='#617185';c.fillText(z.toFixed(0)+'°',L-7,yy)}
+ c.textAlign='center';c.textBaseline='top';
+ for(let i=0;i<=4;i++){let xx=x(i*5);c.fillStyle='#617185';c.fillText(String(i*5),xx,h-B+6)}
+ c.fillText('Time (min)',L+pw/2,h-15);
+ c.strokeStyle='#8293a6';c.setLineDash([5,5]);c.beginPath();c.moveTo(L,y(v.target));c.lineTo(w-R,y(v.target));c.stroke();c.setLineDash([]);
+ c.beginPath();c.moveTo(x(0),y(data.temps[0]));
+ for(let i=1;i<data.temps.length;i++)c.lineTo(x(data.time[i]),y(data.temps[i]));
+ c.strokeStyle=color;c.lineWidth=2.3;c.lineJoin='round';c.stroke();
+}
+function fixed(x,unit,decimal=2){return x===null?'Not reached':x.toFixed(decimal)+(unit||'')}
+function render(){
+ const a=simulate('onoff'),b=simulate('pid');
+ plot('chartA',a,'#dc5689');plot('chartB',b,'#0d9698');
+ const m1=metrics(a),m2=metrics(b);
+ const rows=[
+ ['Rise time (10–90%)',fixed(m1.rise,' min'),fixed(m2.rise,' min')],
+ ['Maximum overshoot',fixed(m1.overshoot,' °C'),fixed(m2.overshoot,' °C')],
+ ['Percent overshoot',fixed(m1.pct,' %',1),fixed(m2.pct,' %',1)],
+ ['2% settling time',fixed(m1.settle,' min'),fixed(m2.settle,' min')],
+ ['Final error at 20 min',fixed(m1.error,' °C'),fixed(m2.error,' °C')],
+ ['Electrical energy (20 min)',fixed(m1.energy,' kWh',3),fixed(m2.energy,' kWh',3)]
+ ];
+ document.getElementById('metrics').innerHTML=rows.map(r=>'<tr>'+r.map((x,i)=>i===0?'<th scope="row">'+x+'</th>':'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const msg=m1.settle===null&&m2.settle===null?'Neither controller meets the 2% settling criterion within 20 minutes.':
+ m1.settle===null?'PID reaches and maintains the 2% settling band first.':
+ m2.settle===null?'ON/OFF reaches and maintains the 2% settling band first.':
+ m1.settle<m2.settle?'ON/OFF settles faster for these settings.':
+ m2.settle<m1.settle?'PID settles faster for these settings.':'Both settle at nearly the same time.';
+ document.getElementById('verdict').textContent=msg;
+}
+let scheduled=false;
+function queueRender(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;render()})}}
+new ResizeObserver(queueRender).observe(document.querySelector('.charts'));
+render();
+</script></body></html>
