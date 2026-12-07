@@ -5,7 +5,7 @@ permalink: /projects/tea-kettle-temperature-control/
 description: "Exploring and comparing the system dynamics of a conventional tea kettle to a PID model, with interactive controller tuning."
 technologies: [MATLAB, System Dynamics, PID Control, Numerical Modeling, JavaScript]
 image: /assets/images/kettle-control.svg
-imagealt: "Illustrated tea kettle with temperature-response curves"
+imagealt: "Stainless steel electric kettle labelled 3260 Best Kettle Ever"
 show_on_home: true
 order: 8
 ---
