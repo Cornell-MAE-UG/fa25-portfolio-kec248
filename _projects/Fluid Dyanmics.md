@@ -77,16 +77,16 @@ The fluid-mechanical dissection identified five components:
 Extended Bernoulli equation:
 
 <div class="keurig-equation">
-  (P + ½ρu² + ρgz)<sub>1</sub> + ρgH<sub>pump</sub> = (P + ½ρu² + ρgz)<sub>3</sub> + ρgh<sub>L</sub>
+  (P + ½ρv² + ρgz)<sub>1</sub> + ρgH<sub>pump</sub> = (P + ½ρv² + ρgz)<sub>3</sub> + ρgh<sub>L</sub>
 </div>
 
 With the inlet and outlet pressures taken to be atmospheric, the final equation is:
 
 <div class="keurig-equation">
-  H + (z<sub>1</sub> − z<sub>3</sub>) = (u<sub>3</sub>² − u<sub>1</sub>²)/(2g) + h<sub>L</sub>
+  H + (z<sub>1</sub> − z<sub>3</sub>) = (v<sub>3</sub>² − v<sub>1</sub>²)/(2g) + h<sub>L</sub>
 </div>
 
-Rotary diaphragm liquid pump: max pressure 200 kPa.
+Rotary diaphragm liquid pump: max pressure 200 kPa. The maximum pressure rating gives the corresponding theoretical pump head:
 
 <div class="keurig-equation">
   H = P/(ρg) = 200,000 Pa/(1000 kg/m³ × 9.81 m/s²) = <strong>20.4 m</strong>
