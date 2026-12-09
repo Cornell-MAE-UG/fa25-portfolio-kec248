@@ -22,10 +22,12 @@ The goal of this project is to design a non-ratcheting, horizontally indicating 
 .tw-hero p{color:#e5f0f5}.tw-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 2rem}.tw-nav a{border:1px solid #819ba9;border-radius:6px;padding:.5rem .8rem;text-decoration:none;font-weight:600;font-size:.85rem}
 .tw-statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0 1.5rem}.tw-stat{border:1px solid #9eafba;border-radius:10px;padding:1rem;border-top:3px solid #4b899d}.tw-stat strong{display:block;font-size:1.6rem;line-height:1.2}.tw-stat small{opacity:.8}
 .tw-note{border-left:4px solid #4b899d;padding:.8rem 1rem;margin:1rem 0;background:rgba(75,137,157,.09)}.tw-sectionlabel{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#668491;margin-top:2rem}.tw-figuregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}.tw-figuregrid figure{margin:0;border:1px solid #aabac4;border-radius:10px;overflow:hidden}.tw-figuregrid img{width:100%;display:block}.tw-figuregrid figcaption{padding:.8rem;font-size:.85rem}
+.tw-nav{position:sticky;top:0;z-index:5;background:var(--background-color,#fff);padding:.6rem;border-bottom:1px solid #aabac4;box-shadow:0 3px 10px #142d4010}.tw-nav a:hover,.tw-nav a:focus{background:#244a60;color:#fff}.tw-sectionlabel,#tw-live{scroll-margin-top:110px}.tw-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}.tw-method article{border:1px solid #aabac4;border-radius:10px;padding:1rem}.tw-method h4{margin:0 0 .5rem;color:inherit}.tw-method .formula{font-family:Georgia,serif;font-size:1.15rem}.tw-comparison{border:1px solid #aabac4;border-radius:10px;padding:1rem;margin:1rem 0}.tw-comparison .track{height:14px;background:#e2e8ec;border-radius:4px;margin:.25rem 0 .7rem}.tw-comparison .fill{height:100%;border-radius:4px;background:#4b899d}.tw-comparison .fem{background:#244a60}.tw-comparison small{display:block}.tw-reflection{border-left:3px solid #7894a8;padding:.6rem 1rem;margin:1rem 0}.tw-reflection h4{margin:.2rem 0}
+@media(prefers-color-scheme:dark){.tw-nav{background:#17252e}} 
 </style>
 <div class="tw-hero"><div class="tw-kicker">Design study / MAE 3270 / Fall 2026</div><h2>Designing for controlled compliance</h2><p>A comparison of classical beam theory, finite element analysis and an aluminum I-section redesign.</p><p><small>Baseline FEM completed · Improved design validation in progress</small></p></div>
 <div class="tw-statgrid"><div class="tw-stat"><strong>600</strong><small>Rated torque (in-lbf)</small></div><div class="tw-stat"><strong>3/8″</strong><small>Square drive</small></div><div class="tw-stat"><strong>≥ 1″</strong><small>Target deflection</small></div><div class="tw-stat"><strong>10⁵</strong><small>Fatigue cycles</small></div></div>
-<nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#tw-live">04 / Interactive calculator</a><a href="#cad-validation">05 / CAD & validation</a></nav>
+<nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#tw-live">04 / Interactive calculator</a><a href="#cad-validation">05 / CAD & validation</a><a href="#impact">06 / Cost & impact</a><a href="#reflection">07 / Reflection</a></nav>
 
 | Design requirement | Minimum |
 |---|---:|
@@ -52,6 +54,17 @@ The original rectangular wrench is treated as a cantilever loaded with a lateral
 | Fracture toughness | 15 ksi√in |
 | Density | 0.29 lb/in³ |
 | Material price | $6/lb |
+
+### Analytical model
+
+<figure style="margin:1rem 0;border:1px solid #aabac4;border-radius:10px;padding:1rem">
+<svg viewBox="0 0 700 230" width="100%" role="img" aria-label="Cantilever idealization with lateral force at sixteen inches from the drive axis">
+<defs><marker id="tw-arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#b94638"/></marker></defs>
+<rect x="115" y="89" width="500" height="38" rx="2" fill="#a8bbc7" stroke="#47697e" stroke-width="2"/><rect x="95" y="68" width="38" height="80" fill="#537389" stroke="#34576c"/><path d="M95 64V152M95 68l-15 12m15 6l-15 12m15 6l-15 12m15 6l-15 12m15 6l-15 12" stroke="#7894a8" stroke-width="2"/><path d="M615 32V88" stroke="#b94638" stroke-width="3" marker-end="url(#tw-arrow)"/><text x="600" y="22" text-anchor="end" fill="currentColor" font-size="17">F = 37.5 lbf</text><path d="M114 165V196M615 142V196M114 181H615" fill="none" stroke="#7894a8"/><path d="M114 181l10 -5v10z M615 181l-10 -5v10z" fill="#7894a8"/><text x="365" y="175" text-anchor="middle" fill="currentColor" font-size="16">L = 16 in</text><text x="112" y="210" text-anchor="middle" fill="currentColor" font-size="13">Drive axis</text><text x="366" y="112" text-anchor="middle" fill="#142d40" font-size="15">Uniform rectangular lever</text>
+</svg>
+<figcaption><small>Figure — plan-view idealization for hand calculations (not the detailed FEM constraint geometry).</small></figcaption></figure>
+
+<div class="tw-method"><article><h4>01 · Applied load</h4><div class="formula">F = T/L</div><p>Convert rated torque into a lateral force at the load point.</p></article><article><h4>02 · Bending resistance</h4><div class="formula">I = bh³/12</div><p>Horizontal bending is controlled by the cubed width.</p></article><article><h4>03 · Normal stress</h4><div class="formula">σ = Tc/I</div><p>Nominal outer-fiber stress for a uniform lever.</p></article><article><h4>04 · Compliance</h4><div class="formula">δ = TL²/(3EI)</div><p>At fixed torque, decreasing EI or increasing L increases deflection.</p></article></div>
 
 ### Analytical derivation
 
@@ -113,7 +126,15 @@ The additional equivalent (von Mises) stress result gives a maximum of 165.49 ks
 | Maximum tensile normal stress | 35.56 ksi | 96.16 ksi | +170.4% |
 | Displacement | 0.4214 in | 0.4667 in (maximum total) | +10.7% preliminary |
 
+<div class="tw-comparison"><strong>Baseline comparison at a glance</strong><p><small>Maximum normal stress · ksi</small></p><small>Hand calculation · 35.56</small><div class="track"><div class="fill" style="width:37%"></div></div><small>FEM · 96.16</small><div class="track"><div class="fill fem" style="width:100%"></div></div><p><small>Displacement · in (preliminary comparison)</small></p><small>Hand calculation · 0.4214</small><div class="track"><div class="fill" style="width:90.3%"></div></div><small>FEM maximum total · 0.4667</small><div class="track"><div class="fill fem" style="width:100%"></div></div></div>
+
+#### Why do the stresses differ?
+
 The stress peak occurs near the head and drive rather than in the uniform lever alone. The simplified beam model neglects the local three-dimensional stress concentration and constraint effects. Mesh refinement and stress sampling away from the constraint are needed to distinguish a physical concentration from a constraint-induced peak.
+
+#### Why do the displacements differ?
+
+The analytical solution assumes a perfectly rigid support and a uniform prismatic beam. The three-dimensional head and drive introduce a different compliance and load-transfer path. These effects can change the measured deflection; the present result is roughly 11% greater than the beam estimate.
 
 <div class="tw-note"><strong>Displacement comparison:</strong> The reported FEM value is the maximum total deformation, not yet the horizontal displacement at the specified load point. A directional probe is needed for a strictly like-for-like comparison.</div>
 
@@ -122,6 +143,22 @@ The stress peak occurs near the head and drive rather than in the uniform lever 
 ## 2. Improved design — 7075-T6 aluminum
 
 I chose an upright I-section to make the handle flexible in the horizontal loading direction while retaining greater vertical bending stiffness. The thick flanges and shallow symmetrical pockets allow a simple machined geometry. The head is kept solid around the drive to distribute the loads, with fillets at geometric transitions. A lower elastic modulus than the baseline steel helps increase compliance.
+
+### Material and geometry trade study
+
+At constant cross-section and lever arm, the elastic modulus changes deflection but not nominal bending stress. For the same baseline rectangular beam, substituting aluminum would increase compliance by approximately 32/10.4 ≈ 3.08 times. This does not automatically improve safety: fracture toughness, fatigue strength and yield must be checked independently.
+
+| Analytical comparison | M42 baseline | 7075-T6 I-section candidate |
+|---|---:|---:|
+| Young's modulus (Msi) | 32 | 10.4 |
+| Density (lb/in³) | 0.29 | 0.102 |
+| Lever arm (in) | 16 | 18 |
+| Horizontal bending inertia (in⁴) | 0.003797 | 0.006045 |
+| Nominal bending stress (ksi) | 35.56 | 19.85 |
+| Predicted deflection (in) | 0.421 | 1.031 |
+| Handle-only weight (lb) | 1.044 | 1.016 |
+
+<div class="tw-method"><article><h4>Compliance</h4><p>Lower modulus compensates for the larger section inertia; the nominal aluminum design is about 2.45× as compliant at the rated torque.</p></article><article><h4>Geometry</h4><p>The upright I-section retains vertical bending stiffness while the shallow symmetric pockets reduce horizontal stiffness.</p></article><article><h4>Critical tradeoff</h4><p>The drive remains a small torsion-loaded region. Improving the lever does not necessarily improve whole-tool strength; localized stress must be checked separately.</p></article></div>
 
 ### Cross-section and equations
 
@@ -242,6 +279,31 @@ At the chosen nominal geometry, the I-section has an area of 0.5535 in² and a h
 ### CAD and FEM validation
 
 Dimensioned drawing and CAD images to be added from the completed model. The full model must retain the 3/8-inch square drive and the upper 0.4-inch clamping region specified by the assignment. For the 18-inch lever arm the applied lateral force is 33.33 lbf. The drive and pocket transitions require particular attention; the preliminary aluminum drive torsion screening indicates a potential yield failure and is not resolved by the handle calculations.
+
+#### Verification checklist
+
+| Model output | Status |
+|---|---|
+| Dimensioned CAD drawing | CAD completed; drawing to be inserted |
+| Loads and constraint diagram | To document |
+| Normal and equivalent stress contours | Pending final model results |
+| Horizontal load-point displacement | Pending final model results |
+| Mesh sensitivity at drive and transitions | To investigate |
+
+<div id="impact" class="tw-sectionlabel">06 / Manufacturing and sustainability</div>
+
+### Weight, cost and sustainability
+
+The current analytical handle mass estimate is 1.016 lb, excluding the head, drive and grip extension. Final mass and material cost will use the full CAD volume and confirmed material price. Material selection should also consider milling access, stock utilization, corrosion protection and the ability to recover aluminum machining scrap.
+
+<div id="reflection" class="tw-sectionlabel">07 / Reflection</div>
+
+### Reflection and next steps
+
+<div class="tw-reflection"><h4>Manufacture and sale</h4><p>Consider calibration accuracy, durability under repeated torque, ergonomics, surface finish, and the consequences of drive or handle failure.</p></div>
+<div class="tw-reflection"><h4>Information and skills needed</h4><p>Verify material allowables, machining tolerances, stress concentration sensitivity and calibration procedures; develop a realistic process and cost model.</p></div>
+<div class="tw-reflection"><h4>Learning beyond online searches</h4><p>Potential resources include machinists, testing engineers, material suppliers, standards, calibration laboratories and physical prototype testing.</p></div>
+<div class="tw-reflection"><h4>Continuous learning</h4><p>Personal reflection to complete after final FEM validation.</p></div>
 
 Final FEM stress, displacement, mesh convergence, material cost, machinability, corrosion resistance and recyclability will be documented when verified. The analytical model is not a certification of a functional wrench.
 
