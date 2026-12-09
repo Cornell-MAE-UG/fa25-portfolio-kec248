@@ -25,7 +25,7 @@ The goal of this project is to design a non-ratcheting, horizontally indicating 
 .tw-nav{position:sticky;top:0;z-index:5;background:var(--background-color,#fff);padding:.6rem;border-bottom:1px solid #aabac4;box-shadow:0 3px 10px #142d4010}.tw-nav a:hover,.tw-nav a:focus{background:#244a60;color:#fff}.tw-sectionlabel,#tw-live{scroll-margin-top:110px}.tw-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}.tw-method article{border:1px solid #aabac4;border-radius:10px;padding:1rem}.tw-method h4{margin:0 0 .5rem;color:inherit}.tw-method .formula{font-family:Georgia,serif;font-size:1.15rem}.tw-comparison{border:1px solid #aabac4;border-radius:10px;padding:1rem;margin:1rem 0}.tw-comparison .track{height:14px;background:#e2e8ec;border-radius:4px;margin:.25rem 0 .7rem}.tw-comparison .fill{height:100%;border-radius:4px;background:#4b899d}.tw-comparison .fem{background:#244a60}.tw-comparison small{display:block}.tw-reflection{border-left:3px solid #7894a8;padding:.6rem 1rem;margin:1rem 0}.tw-reflection h4{margin:.2rem 0}
 @media(prefers-color-scheme:dark){.tw-nav{background:#17252e}} 
 </style>
-<div class="tw-hero"><div class="tw-kicker">Design study / MAE 3270 / Fall 2026</div><h2>Designing for controlled compliance</h2><p>A comparison of classical beam theory, finite element analysis and an aluminum I-section redesign.</p><p><small>Baseline FEM completed · Improved design validation in progress</small></p></div>
+<div class="tw-hero"><div class="tw-kicker">Design study / MAE 3270 / Fall 2026</div><h2>Designing for controlled compliance</h2><p>A comparison of classical beam theory, finite element analysis, an aluminum I-section concept and a revised 4340 steel geometry.</p><p><small>Baseline FEM completed · 4340 steel directional deflection verified at selected location</small></p></div>
 <div class="tw-statgrid"><div class="tw-stat"><strong>600</strong><small>Rated torque (in-lbf)</small></div><div class="tw-stat"><strong>3/8″</strong><small>Square drive</small></div><div class="tw-stat"><strong>≥ 1″</strong><small>Target deflection</small></div><div class="tw-stat"><strong>10⁵</strong><small>Fatigue cycles</small></div></div>
 <nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#tw-live">04 / Interactive calculator</a><a href="#cad-validation">05 / CAD & validation</a><a href="#impact">06 / Cost & impact</a><a href="#reflection">07 / Reflection</a></nav>
 
@@ -140,7 +140,7 @@ The analytical solution assumes a perfectly rigid support and a uniform prismati
 
 <div id="redesign" class="tw-sectionlabel">03 / Material and geometry</div>
 
-## 2. Improved design — 7075-T6 aluminum
+## 2. Initial design iteration — 7075-T6 aluminum
 
 I chose an upright I-section to make the handle flexible in the horizontal loading direction while retaining greater vertical bending stiffness. The thick flanges and shallow symmetrical pockets allow a simple machined geometry. The head is kept solid around the drive to distribute the loads, with fillets at geometric transitions. A lower elastic modulus than the baseline steel helps increase compliance.
 
@@ -278,6 +278,30 @@ At the chosen nominal geometry, the I-section has an area of 0.5535 in² and a h
 
 ### CAD and FEM validation
 
+#### Revised geometry — 4340 steel
+
+The revised steel geometry was evaluated independently of the earlier aluminum I-section hand calculations. The directional deformation result supersedes earlier deformation comparisons for this revised model.
+
+<div class="tw-statgrid"><div class="tw-stat"><strong>1.0106 in</strong><small>Directional Y deformation at selected location</small></div><div class="tw-stat"><strong>44.615 ksi</strong><small>Maximum X-normal stress</small></div><div class="tw-stat"><strong>105.83 ksi</strong><small>Maximum equivalent stress</small></div></div>
+
+<div class="tw-figuregrid" style="grid-template-columns:1fr">
+<figure><a href="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}" alt="Directional deformation (Y axis)"></a><figcaption><strong>Directional deformation (Y axis).</strong> 1.0106 in at the scoped location; 1.06% above the one-inch target if this is the specified horizontal load point relative to the head.</figcaption></figure>
+<figure><a href="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}" alt="Normal stress (X axis)"></a><figcaption><strong>Normal stress (X axis).</strong> Maximum 44.615 ksi; minimum −39.679 ksi.</figcaption></figure>
+<figure><a href="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}" alt="Equivalent (von Mises) stress"></a><figcaption><strong>Equivalent (von Mises) stress.</strong> Peak 105.83 ksi near the head/handle transition.</figcaption></figure>
+</div>
+
+| Criterion | FEM-based requirement | Status |
+|---|---:|---|
+| Horizontal load-point deflection | 1.0106 in vs 1.0 in | Provisional pass; confirm scope and reference |
+| Yield safety factor ≥ 2 | Yield strength ≥ 211.66 ksi | Verify actual heat treatment |
+| Fracture safety factor ≥ 2 | KIC ≥ 35.43 ksi√in (edge-crack approximation) | Verify material data and crack orientation |
+| Fatigue safety factor ≥ 1.5 | Fully reversed fatigue strength ≥ 66.92 ksi (normal-stress screening) | Verify material data and multiaxial stress |
+
+The earlier total-deformation maximum was 1.0584 in, but the scoped directional value of 1.0106 in is the relevant comparison if Y aligns with the applied horizontal load. Final safety factors depend on verified 4340 material properties and the local stress state. The revised CAD dimensions, material condition, and loading details are still to be documented.
+
+#### Earlier aluminum concept — analytical context
+
+
 Dimensioned drawing and CAD images to be added from the completed model. The full model must retain the 3/8-inch square drive and the upper 0.4-inch clamping region specified by the assignment. For the 18-inch lever arm the applied lateral force is 33.33 lbf. The drive and pocket transitions require particular attention; the preliminary aluminum drive torsion screening indicates a potential yield failure and is not resolved by the handle calculations.
 
 #### Verification checklist
@@ -286,15 +310,15 @@ Dimensioned drawing and CAD images to be added from the completed model. The ful
 |---|---|
 | Dimensioned CAD drawing | CAD completed; drawing to be inserted |
 | Loads and constraint diagram | To document |
-| Normal and equivalent stress contours | Pending final model results |
-| Horizontal load-point displacement | Pending final model results |
+| Normal and equivalent stress contours | Revised 4340 plots recorded |
+| Horizontal load-point displacement | 1.0106 in scoped Y result; confirm load point and reference |
 | Mesh sensitivity at drive and transitions | To investigate |
 
 <div id="impact" class="tw-sectionlabel">06 / Manufacturing and sustainability</div>
 
 ### Weight, cost and sustainability
 
-The current analytical handle mass estimate is 1.016 lb, excluding the head, drive and grip extension. Final mass and material cost will use the full CAD volume and confirmed material price. Material selection should also consider milling access, stock utilization, corrosion protection and the ability to recover aluminum machining scrap.
+The earlier aluminum analytical handle mass estimate is 1.016 lb, excluding the head, drive and grip extension. Final mass and material cost will use the full CAD volume and confirmed material price. Material selection should also consider milling access, stock utilization, corrosion protection and the ability to recover steel machining scrap.
 
 <div id="reflection" class="tw-sectionlabel">07 / Reflection</div>
 
