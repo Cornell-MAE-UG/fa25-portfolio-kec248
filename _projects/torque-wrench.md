@@ -16,7 +16,16 @@ Katherine Collard · Fall 2026
 
 The goal of this project is to design a non-ratcheting, horizontally indicating 3/8-inch drive torque wrench rated for 600 in-lbf. Unlike a conventional structural design, the handle needs to be compliant enough to indicate torque while maintaining sufficient strength under fully reversed loading.
 
-**Project status:** Aluminum CAD and drawing completed; analytical study below. FEM validation and final material documentation are pending.
+<style>
+.tw-hero{background:linear-gradient(135deg,#142d40,#244a60);color:#fff;padding:clamp(1.2rem,4vw,2.4rem);border-radius:16px;margin:1.5rem 0}
+.tw-hero h2{color:white;margin:.3rem 0;font-size:1.65rem}.tw-kicker{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:#c9e1ec;font-weight:700}
+.tw-hero p{color:#e5f0f5}.tw-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 2rem}.tw-nav a{border:1px solid #819ba9;border-radius:6px;padding:.5rem .8rem;text-decoration:none;font-weight:600;font-size:.85rem}
+.tw-statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0 1.5rem}.tw-stat{border:1px solid #9eafba;border-radius:10px;padding:1rem;border-top:3px solid #4b899d}.tw-stat strong{display:block;font-size:1.6rem;line-height:1.2}.tw-stat small{opacity:.8}
+.tw-note{border-left:4px solid #4b899d;padding:.8rem 1rem;margin:1rem 0;background:rgba(75,137,157,.09)}.tw-sectionlabel{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#668491;margin-top:2rem}.tw-figuregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}.tw-figuregrid figure{margin:0;border:1px solid #aabac4;border-radius:10px;overflow:hidden}.tw-figuregrid img{width:100%;display:block}.tw-figuregrid figcaption{padding:.8rem;font-size:.85rem}
+</style>
+<div class="tw-hero"><div class="tw-kicker">Design study / MAE 3270 / Fall 2026</div><h2>Designing for controlled compliance</h2><p>A comparison of classical beam theory, finite element analysis and an aluminum I-section redesign.</p><p><small>Baseline FEM completed · Improved design validation in progress</small></p></div>
+<div class="tw-statgrid"><div class="tw-stat"><strong>600</strong><small>Rated torque (in-lbf)</small></div><div class="tw-stat"><strong>3/8″</strong><small>Square drive</small></div><div class="tw-stat"><strong>≥ 1″</strong><small>Target deflection</small></div><div class="tw-stat"><strong>10⁵</strong><small>Fatigue cycles</small></div></div>
+<nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#tw-live">04 / Interactive calculator</a><a href="#cad-validation">05 / CAD & validation</a></nav>
 
 | Design requirement | Minimum |
 |---|---:|
@@ -24,6 +33,8 @@ The goal of this project is to design a non-ratcheting, horizontally indicating 
 | Static safety factor | 2 |
 | Crack growth safety factor (0.04 in crack) | 2 |
 | Fatigue safety factor (100,000 cycles, R = −1) | 1.5 |
+
+<div id="baseline" class="tw-sectionlabel">01 / Reference design</div>
 
 ## 1. Baseline design — M42 steel
 
@@ -84,9 +95,22 @@ XS = Sf/sigma;
 weight = rho*A*L;
 cost = weight*cost_lb;</code></pre></details>
 
+<div id="baseline-fem" class="tw-sectionlabel">02 / Finite element verification</div>
+
 ### Baseline FEM and comparison
 
-Pending ANSYS results. The maximum normal stress anywhere in the model and the directional displacement at the load point will be compared with the nominal beam predictions.
+<div class="tw-statgrid"><div class="tw-stat"><strong>96.16 ksi</strong><small>Maximum Z-normal stress</small></div><div class="tw-stat"><strong>−81.32 ksi</strong><small>Minimum Z-normal stress</small></div><div class="tw-stat"><strong>0.4667 in</strong><small>Maximum total deformation</small></div></div>
+
+| Quantity | Beam theory | ANSYS baseline | Difference |
+|---|---:|---:|---:|
+| Maximum tensile normal stress | 35.56 ksi | 96.16 ksi | +170.4% |
+| Displacement | 0.4214 in | 0.4667 in (maximum total) | +10.7% preliminary |
+
+The stress peak occurs near the head and drive rather than in the uniform lever alone. The simplified beam model neglects the local three-dimensional stress concentration and constraint effects. Mesh refinement and stress sampling away from the constraint are needed to distinguish a physical concentration from a constraint-induced peak.
+
+<div class="tw-note"><strong>Displacement comparison:</strong> The reported FEM value is the maximum total deformation, not yet the horizontal displacement at the specified load point. A directional probe is needed for a strictly like-for-like comparison.</div>
+
+<div id="redesign" class="tw-sectionlabel">03 / Material and geometry</div>
 
 ## 2. Improved design — 7075-T6 aluminum
 
@@ -205,6 +229,8 @@ grid on
 </div>
 
 At the chosen nominal geometry, the I-section has an area of 0.5535 in² and a horizontal bending moment of inertia of 0.006045 in⁴. The model predicts a deflection of 1.031 in, a nominal bending stress of 19.85 ksi and a handle-only weight of approximately 1.016 lb. The fatigue and deflection margins are small, motivating the detailed FEM check.
+
+<div id="cad-validation" class="tw-sectionlabel">05 / Detailed verification</div>
 
 ### CAD and FEM validation
 
