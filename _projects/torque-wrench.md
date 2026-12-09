@@ -99,7 +99,14 @@ cost = weight*cost_lb;</code></pre></details>
 
 ### Baseline FEM and comparison
 
-<div class="tw-statgrid"><div class="tw-stat"><strong>96.16 ksi</strong><small>Maximum Z-normal stress</small></div><div class="tw-stat"><strong>−81.32 ksi</strong><small>Minimum Z-normal stress</small></div><div class="tw-stat"><strong>0.4667 in</strong><small>Maximum total deformation</small></div></div>
+<div class="tw-statgrid"><div class="tw-stat"><strong>96.16 ksi</strong><small>Maximum Z-normal stress</small></div><div class="tw-stat"><strong>−81.32 ksi</strong><small>Minimum Z-normal stress</small></div><div class="tw-stat"><strong>0.4667 in</strong><small>Maximum total deformation</small></div><div class="tw-stat"><strong>165.49 ksi</strong><small>Peak von Mises stress</small></div></div>
+
+<div class="tw-figuregrid" style="grid-template-columns:1fr">
+<figure><a href="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}" alt="ANSYS baseline Z-axis normal stress contour, maximum 96,156 psi, minimum −81,316 psi"></a><figcaption><strong>Figure 1. Normal stress (Z direction).</strong> Peak tensile and compressive stresses occur near the drive region.</figcaption></figure>
+<figure><a href="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}" alt="ANSYS baseline total deformation contour, maximum 0.4667 inches"></a><figcaption><strong>Figure 2. Total deformation.</strong> Maximum displacement is 0.4667 in at the free end.</figcaption></figure>
+</div>
+
+The additional equivalent (von Mises) stress result gives a maximum of 165.49 ksi near the drive. This is a combined-stress measure rather than the axial normal stress used in the assignment's baseline comparison. The peak requires mesh and boundary-condition checks before it is treated as a converged local stress.
 
 | Quantity | Beam theory | ANSYS baseline | Difference |
 |---|---:|---:|---:|
