@@ -22,12 +22,12 @@ The goal of this project is to design a non-ratcheting, horizontally indicating 
 .tw-hero p{color:#e5f0f5}.tw-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 2rem}.tw-nav a{border:1px solid #819ba9;border-radius:6px;padding:.5rem .8rem;text-decoration:none;font-weight:600;font-size:.85rem}
 .tw-statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7rem;margin:1rem 0 1.5rem}.tw-stat{border:1px solid #9eafba;border-radius:10px;padding:1rem;border-top:3px solid #4b899d}.tw-stat strong{display:block;font-size:1.6rem;line-height:1.2}.tw-stat small{opacity:.8}
 .tw-note{border-left:4px solid #4b899d;padding:.8rem 1rem;margin:1rem 0;background:rgba(75,137,157,.09)}.tw-sectionlabel{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#668491;margin-top:2rem}.tw-figuregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}.tw-figuregrid figure{margin:0;border:1px solid #aabac4;border-radius:10px;overflow:hidden}.tw-figuregrid img{width:100%;display:block}.tw-figuregrid figcaption{padding:.8rem;font-size:.85rem}
-.tw-nav{position:sticky;top:0;z-index:5;background:var(--background-color,#fff);padding:.6rem;border-bottom:1px solid #aabac4;box-shadow:0 3px 10px #142d4010}.tw-nav a:hover,.tw-nav a:focus{background:#244a60;color:#fff}.tw-sectionlabel,#tw-live{scroll-margin-top:110px}.tw-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}.tw-method article{border:1px solid #aabac4;border-radius:10px;padding:1rem}.tw-method h4{margin:0 0 .5rem;color:inherit}.tw-method .formula{font-family:Georgia,serif;font-size:1.15rem}.tw-comparison{border:1px solid #aabac4;border-radius:10px;padding:1rem;margin:1rem 0}.tw-comparison .track{height:14px;background:#e2e8ec;border-radius:4px;margin:.25rem 0 .7rem}.tw-comparison .fill{height:100%;border-radius:4px;background:#4b899d}.tw-comparison .fem{background:#244a60}.tw-comparison small{display:block}.tw-reflection{border-left:3px solid #7894a8;padding:.6rem 1rem;margin:1rem 0}.tw-reflection h4{margin:.2rem 0}
+.tw-nav{position:sticky;top:0;z-index:5;background:var(--background-color,#fff);padding:.6rem;border-bottom:1px solid #aabac4;box-shadow:0 3px 10px #142d4010}.tw-nav a:hover,.tw-nav a:focus{background:#244a60;color:#fff}.tw-sectionlabel{scroll-margin-top:110px}.tw-method{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin:1rem 0}.tw-method article{border:1px solid #aabac4;border-radius:10px;padding:1rem}.tw-method h4{margin:0 0 .5rem;color:inherit}.tw-method .formula{font-family:Georgia,serif;font-size:1.15rem}.tw-comparison{border:1px solid #aabac4;border-radius:10px;padding:1rem;margin:1rem 0}.tw-comparison .track{height:14px;background:#e2e8ec;border-radius:4px;margin:.25rem 0 .7rem}.tw-comparison .fill{height:100%;border-radius:4px;background:#4b899d}.tw-comparison .fem{background:#244a60}.tw-comparison small{display:block}.tw-reflection{border-left:3px solid #7894a8;padding:.6rem 1rem;margin:1rem 0}.tw-reflection h4{margin:.2rem 0}
 @media(prefers-color-scheme:dark){.tw-nav{background:#17252e}} 
 </style>
 <div class="tw-hero"><div class="tw-kicker">Design study / MAE 3270 / Fall 2026</div><h2>Designing for controlled compliance</h2><p>A comparison of classical beam theory, finite element analysis, a revised 4340 steel geometry.</p><p><small>Baseline FEM completed · 4340 steel directional deflection verified at selected location</small></p></div>
 <div class="tw-statgrid"><div class="tw-stat"><strong>600</strong><small>Rated torque (in-lbf)</small></div><div class="tw-stat"><strong>3/8″</strong><small>Square drive</small></div><div class="tw-stat"><strong>≥ 1″</strong><small>Target deflection</small></div><div class="tw-stat"><strong>10⁵</strong><small>Fatigue cycles</small></div></div>
-<nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#tw-live">04 / Interactive calculator</a><a href="#cad-validation">05 / CAD & validation</a><a href="#impact">06 / Cost & impact</a><a href="#reflection">07 / Reflection</a></nav>
+<nav class="tw-nav" aria-label="Project sections"><a href="#baseline">01 / Baseline</a><a href="#baseline-fem">02 / FEM comparison</a><a href="#redesign">03 / Redesign</a><a href="#cad-validation">04 / CAD & validation</a><a href="#impact">05 / Cost & impact</a><a href="#reflection">06 / Reflection</a></nav>
 
 | Design requirement | Minimum |
 |---|---:|
@@ -142,7 +142,7 @@ The analytical solution assumes a perfectly rigid support and a uniform prismati
 
 ## 2. Improved design — 4340 steel
 
-The revised wrench uses 4340 alloy steel and a non-I-section geometry with a wider head and slender handle. The design aims to maintain adequate horizontal flexibility while reducing peak stresses. The exact heat-treatment condition and dimensioned CAD drawing will be documented alongside the final material data.
+The revised wrench uses 4340 alloy steel and a geometry with a wider head and slender rectangular handle. The design aims to maintain adequate horizontal flexibility while reducing peak stresses. The exact heat-treatment condition and dimensioned CAD drawing will be documented alongside the final material data.
 
 ### Analytical model
 
@@ -152,14 +152,8 @@ For a uniform rectangular approximation of the handle, with width h in the bendi
 
 The actual head transition is not a uniform rectangular beam; the FEM captures this geometry. Final analytical inputs will be updated from the revised CAD dimensions.
 
-<div id="tw-live"><h3>Rectangular handle parameter study</h3><p>Enter the actual handle dimensions to estimate nominal bending stress and displacement. These are illustrative inputs, not confirmed final CAD dimensions.</p><div class="tw-grid"><label>Lever arm (in)<input id="rect-L" type="number" value="16" step="0.1" min="0.01"></label><label>Width in bending direction (in)<input id="rect-h" type="number" value="0.35" step="0.01" min="0.01"></label><label>Thickness (in)<input id="rect-b" type="number" value="0.5" step="0.01" min="0.01"></label><label>Elastic modulus (Msi)<input id="rect-E" type="number" value="29" step="0.1" min="0.01"></label></div><p id="rect-output" aria-live="polite"></p><details><summary>MATLAB equations</summary><pre><code>T = 600;
-F = T/L;
-I = b*h^3/12;
-sigma = T*(h/2)/I;
-delta = T*L^2/(3*E*I); % E in psi</code></pre></details></div>
-<style>#tw-live{border:1px solid #aabac4;border-radius:10px;padding:1rem;margin:1rem 0}#tw-live .tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}#tw-live label{display:block;font-weight:600;font-size:.9rem}#tw-live input{width:100%;box-sizing:border-box;padding:.5rem;border:1px solid #aabac4;border-radius:5px;background:#fff;color:#213344}</style>
 
-<div id="cad-validation" class="tw-sectionlabel">05 / Detailed verification</div>
+<div id="cad-validation" class="tw-sectionlabel">04 / Detailed verification</div>
 
 ### CAD and FEM validation
 
@@ -194,13 +188,13 @@ The earlier total-deformation maximum was 1.0584 in, but the scoped directional 
 | Horizontal load-point displacement | 1.0106 in scoped Y result; confirm load point and reference |
 | Mesh sensitivity at drive and transitions | To investigate |
 
-<div id="impact" class="tw-sectionlabel">06 / Manufacturing and sustainability</div>
+<div id="impact" class="tw-sectionlabel">05 / Manufacturing and sustainability</div>
 
 ### Weight, cost and sustainability
 
 Final mass and material cost will use the complete 4340 CAD volume and confirmed material density and price. Material selection should also consider milling access, stock utilization, corrosion protection and the ability to recover steel machining scrap.
 
-<div id="reflection" class="tw-sectionlabel">07 / Reflection</div>
+<div id="reflection" class="tw-sectionlabel">06 / Reflection</div>
 
 ### Reflection and next steps
 
@@ -213,6 +207,3 @@ Final FEM stress, displacement, mesh convergence, material cost, machinability, 
 
 **Reference:** MAE 3270 Fall 2026, Last HW Design Project, pp. 2–5 (baseline inputs, sample outputs and design requirements).
 
-<script>
-(function(){const ids=['L','h','b','E'];const el=k=>document.getElementById('rect-'+k);function run(){const [L,h,b,E]=ids.map(k=>Number(el(k).value));if(![L,h,b,E].every(v=>Number.isFinite(v)&&v>0)){el('output').textContent='Enter positive values.';return;}const I=b*h**3/12;el('output').textContent='Nominal bending stress: '+(600*h/2/I/1000).toFixed(2)+' ksi | Deflection: '+(600*L**2/(3*E*1e6*I)).toFixed(3)+' in';}ids.forEach(k=>el(k).addEventListener('input',run));run();})();
-</script>
