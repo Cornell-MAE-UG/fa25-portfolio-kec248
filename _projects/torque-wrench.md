@@ -142,16 +142,7 @@ The analytical solution assumes a perfectly rigid support and a uniform prismati
 
 ## 2. Improved design — 4340 steel
 
-The revised wrench uses 4340 alloy steel and a geometry with a wider head and slender rectangular handle. The design aims to maintain adequate horizontal flexibility while reducing peak stresses. The exact heat-treatment condition and dimensioned CAD drawing will be documented alongside the final material data.
-
-### Analytical model
-
-For a uniform rectangular approximation of the handle, with width h in the bending direction and thickness b perpendicular to it:
-
-<div class="tw-equations"><p>F = T/L</p><p>I = bh³/12</p><p>σ = T(h/2)/I</p><p>δ = TL²/(3EI)</p></div>
-
-The actual head transition is not a uniform rectangular beam; the FEM captures this geometry. Final analytical inputs will be updated from the revised CAD dimensions.
-
+The revised wrench uses 4340 alloy steel and a geometry with a wider head and slender handle. The design aims to maintain adequate horizontal flexibility while reducing peak stresses. The exact heat-treatment condition and dimensioned CAD drawing will be documented alongside the final material data.
 
 <div id="cad-validation" class="tw-sectionlabel">04 / Detailed verification</div>
 
