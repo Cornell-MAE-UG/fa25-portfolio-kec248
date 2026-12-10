@@ -27,7 +27,7 @@ order: 9
 <figure class="wrench-figure"><a href="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/wrench_dimensions.png"><img src="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/wrench_dimensions.png" alt="Dimensioned drawing of the 4340 torque wrench" loading="lazy"></a><figcaption>Figure 1. Final wrench dimensions (inches).</figcaption></figure>
 
 **Katherine Collard | MAE 3270 | Fall 2026**  
-Project collaborator: Aryaman Roongta
+Project completed in collaboration with [Aryaman Roongta](https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/projects/2026-torque-wrench-design/). The CAD, analysis and figures are shared project work.
 
 <div class="wrench-results"><div><strong>600 in·lbf</strong><span>Rated torque</span></div><div><strong>1.0106 in</strong><span>Load-point deflection (FEA)</span></div><div><strong>1.76 lb</strong><span>Calculated weight</span></div></div>
 
@@ -213,17 +213,23 @@ nf = Sf/smax;</code></pre></details>
 
 ## Reflection
 
-### Manufacturing and use
+*Reflection reproduced from collaborator Aryaman Roongta's project write-up, with attribution.*
 
-The one-inch deflection requirement drove much of the geometry, but the finished wrench also needs to fit into the spaces where it will be used. The indicator, calibration method and allowable overload need to be worked out before it can be considered a usable tool.
+### 1. What would I consider before manufacturing and selling it?
 
-### What remains to be verified
+The first thing I’d want to know is whether the 23-inch handle is actually comfortable to use. It gives us the deflection we wanted, but that length could be annoying if you’re trying to torque a bolt in a tight space. I’d also check whether the scale is easy to read from a normal working angle, what happens if someone pulls past the rated torque, and whether the finish holds up to greasy hands and a damp toolbox. On the cost side, I’d compare machining it from bar with forging closer to the final shape. The CAD weight tells me how much steel ends up in the wrench. I’d still need to account for the steel we cut away, the machining time, and the cost of calibrating each tool.
 
-I'd want to determine which tolerances actually affect the torque reading, especially the handle width and drive fillet. Since bending stiffness varies with the cube of the width, a small dimensional change could affect the deflection noticeably. I would also check the heat-treated material properties and test a prototype in both loading directions.
+### 2. What else would I need to learn to design, cost, and manufacture it?
 
-### Getting the information
+I know how to size the handle for a target deflection. I’d still need to learn how to turn that deflection into a reading I’d trust. That means designing the indicator, figuring out which tolerances affect the reading, and checking how much it changes depending on where someone grips the wrench. I’d also need to work out the machining and heat-treatment sequence. I’d want to know how much the part moves during heat treatment and which features need to be finished afterward. Once I had that process laid out, I could ask for quotes based on an actual drawing and process plan.
 
-A machinist could review the drawing and suggest how to fixture the long, narrow part. A material supplier could confirm the properties of the specific 4340 condition, and calibration testing would establish whether the actual wrench follows the predicted torque-deflection relationship.
+### 3. How would I get that information if my job depended on it?
+
+I’d bring the drawing to a machinist and ask how they’d hold the part, which features would take the longest, and where they’d change the dimensions or tolerances. I’d talk to a calibration lab and ask to see a wrench go through a calibration so I could understand how the test is actually done. I’d also ask the material supplier for fatigue data for the specific heat-treated condition. For the questions that still matter after those conversations, I’d make a prototype, load it in both directions, and compare the readings with what I predicted.
+
+### 4. Why is lifelong learning essential for engineers, and how would I approach it?
+
+One thing I’ve noticed on Cornell Racing is that every time I take on more responsibility, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing. I expect that to keep happening as I work on bigger systems. The way I learn best is by having a real problem in front of me, taking a first pass at it, and bringing my reasoning to someone with more experience. I want to make a habit of asking why they would do it differently, so I can make a better call myself the next time.
 
 ## References
 
