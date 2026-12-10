@@ -229,13 +229,10 @@ I would definitely talk to a machinist or technician as they almost always have 
 
 One thing I’ve noticed on Cornell Racing is that every time I approach a brand new problem, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing (I learned quite quickly though having to machine my own parts how big a mistake this would be). I expect that to keep happening as I work on bigger systems, especially in industry, but am prepared and truthfully excited to continue to challenge myself and grow as an engineer.
 
-## AI use
-
-I used AI to help organize, edit and upload the project content to my portfolio, including formatting the report and integrating the figures. The technical work was completed in collaboration with Aryaman Roongta.
-
 ## References
 
 1. Cornell University, MAE 3270 Fall 2026 Design Project and supporting homeworks.
 2. ANSYS Granta EduPack, AISI 4340 quenched and tempered material record (shared project data).
 3. [Aryaman Roongta, 600 in·lbf Torque Wrench](https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/projects/2026-torque-wrench-design/) — shared project CAD, finite element figures and analysis.
 
+<p id="ai-use" style="font-size:0.7rem;opacity:0.75;margin-top:1.5rem;">AI was used to assist with editing the portfolio code and formatting the project content.</p>
