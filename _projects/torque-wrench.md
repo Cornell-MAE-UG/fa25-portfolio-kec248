@@ -229,7 +229,7 @@ I’d bring the drawing to a machinist and ask how they’d hold the part, which
 
 ### 4. Why is lifelong learning essential for engineers, and how would I approach it?
 
-One thing I’ve noticed on Cornell Racing is that every time I take on more responsibility, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing. I expect that to keep happening as I work on bigger systems. The way I learn best is by having a real problem in front of me, taking a first pass at it, and bringing my reasoning to someone with more experience. I want to make a habit of asking why they would do it differently, so I can make a better call myself the next time.
+One thing I’ve noticed on Cornell Racing is that every time I take on more responsibility, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing. I expect that to keep happening as I work on bigger systems. The way I learn best is by having a real problem in front of me, taking a first pass at it, and bringing my reasoning to someone with more experience. I want to make a habit of asking *why* they would do it differently, so I can make a better call myself the next time.
 
 ## References
 
