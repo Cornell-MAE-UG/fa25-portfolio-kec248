@@ -213,23 +213,21 @@ nf = Sf/smax;</code></pre></details>
 
 ## Reflection
 
-*Reflection reproduced from collaborator Aryaman Roongta's project write-up, with attribution.*
-
 ### 1. What would I consider before manufacturing and selling it?
 
-The first thing I’d want to know is whether the 23-inch handle is actually comfortable to use. It gives us the deflection we wanted, but that length could be annoying if you’re trying to torque a bolt in a tight space. I’d also check whether the scale is easy to read from a normal working angle, what happens if someone pulls past the rated torque, and whether the finish holds up to greasy hands and a damp toolbox. On the cost side, I’d compare machining it from bar with forging closer to the final shape. The CAD weight tells me how much steel ends up in the wrench. I’d still need to account for the steel we cut away, the machining time, and the cost of calibrating each tool.
+Truthfully, when I realized to pass the regulations the homework set out I needed a 23in handle, I started to question the feasibility of this. I personally work a lot with torque wrenches as I do a lot of car work, and I definitely wouldn’t find this easily usable. To manufacture and commercially sell it at a large scale, I would need to ensure there is a refined and efficient way to produce this, likely through assembly line or having experienced technicians for welding and machining if needed.
 
 ### 2. What else would I need to learn to design, cost, and manufacture it?
 
-I know how to size the handle for a target deflection. I’d still need to learn how to turn that deflection into a reading I’d trust. That means designing the indicator, figuring out which tolerances affect the reading, and checking how much it changes depending on where someone grips the wrench. I’d also need to work out the machining and heat-treatment sequence. I’d want to know how much the part moves during heat treatment and which features need to be finished afterward. Once I had that process laid out, I could ask for quotes based on an actual drawing and process plan.
+I personally know how to use a manual mill and lathe, and to machine this on a mill, it would definitely require a lot of time, unless I were to CAM it using a CNC (but I would need to learn this). However, there would be a lot of different engineering choices I would make before I would attempt to actually machine this, but I did choose steel 4340 for feasibility for machining as compared to magnesium or titanium. Price was also a large consideration, as I weighed the difference between 4340, 4140, and stainless steel, but found the material properties required to design this model up to the 3 standards would require 4340.
 
 ### 3. How would I get that information if my job depended on it?
 
-I’d bring the drawing to a machinist and ask how they’d hold the part, which features would take the longest, and where they’d change the dimensions or tolerances. I’d talk to a calibration lab and ask to see a wrench go through a calibration so I could understand how the test is actually done. I’d also ask the material supplier for fatigue data for the specific heat-treated condition. For the questions that still matter after those conversations, I’d make a prototype, load it in both directions, and compare the readings with what I predicted.
+I would definitely talk to a machinist or technician as they almost always have a lot of important insight that would be deeply valued for producing this at a large scale. I would also need to make a better machinist drawing, following proper GDNT standards, and look more into obtaining fatigue/ stress and strain data, likely through testing prototypes.
 
 ### 4. Why is lifelong learning essential for engineers, and how would I approach it?
 
-One thing I’ve noticed on Cornell Racing is that every time I take on more responsibility, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing. I expect that to keep happening as I work on bigger systems. The way I learn best is by having a real problem in front of me, taking a first pass at it, and bringing my reasoning to someone with more experience. I want to make a habit of asking *why* they would do it differently, so I can make a better call myself the next time.
+One thing I’ve noticed on Cornell Racing is that every time I approach a brand new problem, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing (I learned quite quickly though having to machine my own parts how big a mistake this would be). I expect that to keep happening as I work on bigger systems, especially in industry, but am prepared and truthfully excited to continue to challenge myself and grow as an engineer.
 
 ## AI use
 
