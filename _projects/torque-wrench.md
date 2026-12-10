@@ -231,6 +231,10 @@ I’d bring the drawing to a machinist and ask how they’d hold the part, which
 
 One thing I’ve noticed on Cornell Racing is that every time I take on more responsibility, I find out how much I still have to learn. I can be comfortable designing a part in CAD and still have no idea how a machinist would hold it or how we’d tell if it was starting to fail in testing. I expect that to keep happening as I work on bigger systems. The way I learn best is by having a real problem in front of me, taking a first pass at it, and bringing my reasoning to someone with more experience. I want to make a habit of asking *why* they would do it differently, so I can make a better call myself the next time.
 
+## AI use
+
+I used AI to help organize, edit and upload the project content to my portfolio, including formatting the report and integrating the figures. The technical work was completed in collaboration with Aryaman Roongta.
+
 ## References
 
 1. Cornell University, MAE 3270 Fall 2026 Design Project and supporting homeworks.
