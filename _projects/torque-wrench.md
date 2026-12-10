@@ -24,7 +24,7 @@ order: 9
 .wrench-results>div{border-bottom:1px solid #9997;padding-bottom:.5rem}
 </style>
 
-<figure class="wrench-figure"><a href="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/wrench_dimensions.png"><img src="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/wrench_dimensions.png" alt="Dimensioned drawing of the 4340 torque wrench" loading="lazy"></a><figcaption>Figure 1. Final wrench dimensions (inches).</figcaption></figure>
+
 
 **Katherine Collard | MAE 3270 | Fall 2026**  
 Project completed in collaboration with [Aryaman Roongta](https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/projects/2026-torque-wrench-design/). The CAD, analysis and figures are shared project work.
@@ -72,8 +72,8 @@ The given M42 tool steel wrench had a 16-inch lever arm, a 0.450-inch width in t
 | Maximum tensile normal stress | 35.56 ksi | 96.156 ksi | +170.4% |
 | Displacement | 0.4214 in (lateral) | 0.4667 in (total) | +10.75% |
 
-<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}" alt="Baseline normal stress in global Z direction" loading="lazy"></a><figcaption>Figure 2. Baseline normal stress along the handle (global Z).</figcaption></figure>
-<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}" alt="Baseline total deformation" loading="lazy"></a><figcaption>Figure 3. Baseline total deformation.</figcaption></figure>
+<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-normal.svg' | relative_url }}" alt="Baseline normal stress in global Z direction" loading="lazy"></a><figcaption>Figure 1. Baseline normal stress along the handle (global Z).</figcaption></figure>
+<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-baseline-displacement.svg' | relative_url }}" alt="Baseline total deformation" loading="lazy"></a><figcaption>Figure 2. Baseline total deformation.</figcaption></figure>
 
 The normal stress is considerably higher in ANSYS because the square drive and the change in cross section create a stress concentration that the cantilever model does not account for. Deflection depends on the stiffness along the entire handle, which is why the two deflection results are much closer. The ANSYS result is total deformation rather than only lateral displacement, so the comparison is approximate.
 
@@ -138,7 +138,7 @@ These factors apply to the nominal handle stress. The drive requires a separate 
 
 ## Finite element results
 
-<figure class="wrench-figure"><a href="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/loading_and_supports.png"><img src="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/loading_and_supports.png" alt="Clamped square drive and remote force at the load station" loading="lazy"></a><figcaption>Figure 4. Loading and boundary conditions.</figcaption></figure>
+
 
 In ANSYS, the upper 0.400 in of the square drive is constrained. A remote force of 26.087 lbf in the global Y direction acts at the 23-inch load station. The handle runs along global X, so X-normal stress is used for the bending comparison and Y-directional deformation for the deflection requirement.
 
@@ -149,10 +149,10 @@ In ANSYS, the upper 0.400 in of the square drive is constrained. A remote force 
 | Maximum equivalent stress | — | 105.83 ksi |
 | Static yield factor (equivalent stress) | — | 2.05 |
 
-<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}" alt="Revised wrench X-normal stress" loading="lazy"></a><figcaption>Figure 5. X-normal stress in the 4340 wrench.</figcaption></figure>
-<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}" alt="Directional Y deformation at the load point" loading="lazy"></a><figcaption>Figure 6. Directional Y deformation at the load station.</figcaption></figure>
-<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}" alt="Equivalent von Mises stress" loading="lazy"></a><figcaption>Figure 7. Equivalent stress near the head and drive.</figcaption></figure>
-<figure class="wrench-figure"><a href="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/ansys_1_deformation.webp"><img src="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/ansys_1_deformation.webp" alt="Total deformation of the revised wrench" loading="lazy"></a><figcaption>Figure 8. Total deformation contour.</figcaption></figure>
+<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-normal.svg' | relative_url }}" alt="Revised wrench X-normal stress" loading="lazy"></a><figcaption>Figure 3. X-normal stress in the 4340 wrench.</figcaption></figure>
+<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-directional.svg' | relative_url }}" alt="Directional Y deformation at the load point" loading="lazy"></a><figcaption>Figure 4. Directional Y deformation at the load station.</figcaption></figure>
+<figure class="wrench-figure"><a href="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}"><img src="{{ '/assets/images/torque-wrench-4340-equivalent.svg' | relative_url }}" alt="Equivalent von Mises stress" loading="lazy"></a><figcaption>Figure 5. Equivalent stress near the head and drive.</figcaption></figure>
+<figure class="wrench-figure"><a href="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/ansys_1_deformation.webp"><img src="https://cornell-mae-ug.github.io/fa25-portfolio-Aryaman-Roongta/assets/wrench/ansys_1_deformation.webp" alt="Total deformation of the revised wrench" loading="lazy"></a><figcaption>Figure 6. Total deformation contour.</figcaption></figure>
 
 The FEM normal stress is about 18% higher than the tapered beam calculation, and the lateral deflection is about 5% lower. The final model reaches the one-inch deflection requirement, although only by 0.0106 in. Using the peak equivalent stress, the static yield factor is 217/105.83 = 2.05.
 
